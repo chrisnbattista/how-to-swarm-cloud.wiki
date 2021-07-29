@@ -8,3 +8,7 @@ Jul 22, 2021
 - Building out testing suite to try with normally distributed G guesses and graph convergence
 - Testing suite works well but need more compute infrastructure to parallelize many. System seems to learn parameter from +/- 100% value within 20 training sample trajectories. Think that single step may actually be able to substitute for entire trajectory...
 - Built visualization for reconstruction error. Need to develop quantification
+
+Jul 29, 2021
+- Suspected the asymmetric learning rate was due to a bug in the gradient computation code. Found the bug. Running tests to see if learning is symmetric now.
+- Made important switch as advised by Dr. Song. Changed from looping through many trajectories from systems started with different ICs, to chopping up a single trajectory with a single set of ICs into many smaller trajectory segments. Used segments as samples (trying with 100 segments from overall 10,000 timestep trajectory.) Learns unbelievably faster. Purpose of switch was to better fit application (single shot learning).
