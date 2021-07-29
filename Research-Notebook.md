@@ -13,3 +13,4 @@ Jul 29, 2021
 - Suspected the asymmetric learning rate was due to a bug in the gradient computation code. Found the bug. Running tests to see if learning is symmetric now.
 - Made important switch as advised by Dr. Song. Changed from looping through many trajectories from systems started with different ICs, to chopping up a single trajectory with a single set of ICs into many smaller trajectory segments. Used segments as samples (trying with 100 segments from overall 10,000 timestep trajectory.) Learns unbelievably faster. Purpose of switch was to better fit application (single shot learning).
 - Asymmetry problem seems to be fixed.
+- Added capability to trace bundle of trajectories. Next step here is to trace them as the system trains.
