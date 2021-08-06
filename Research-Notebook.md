@@ -14,3 +14,9 @@ Jul 29, 2021
 - Made important switch as advised by Dr. Song. Changed from looping through many trajectories from systems started with different ICs, to chopping up a single trajectory with a single set of ICs into many smaller trajectory segments. Used segments as samples (trying with 100 segments from overall 10,000 timestep trajectory.) Learns unbelievably faster. Purpose of switch was to better fit application (single shot learning).
 - Asymmetry problem seems to be fixed.
 - Added capability to trace bundle of trajectories. Next step here is to trace them as the system trains.
+
+Aug 6, 2021
+- Changed loss functions to 1) be weighted by term and 2) use percentage errors.
+- Tried Adam optimizer and found superior performance; coded stopping condition.
+- Noted occasional spikes in error.
+- Realized that percentage error is affected by case specifics e.g. far from origin. Changing to percentage error in difference from ICs.
